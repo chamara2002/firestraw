@@ -89,13 +89,7 @@ export function Footer() {
           </address>
         </div>
 
-        <div
-          aria-hidden
-          className="font-display mt-8 flex select-none justify-center overflow-hidden whitespace-nowrap text-center text-[21.5vw] leading-[0.78] text-cream/[.06] lg:mt-10 3xl:text-[min(21.5vw,26rem)]">
-          FIRESTRAW
-        </div>
-
-        <div className="grid grid-cols-1 items-center gap-4 border-t border-cream/10 py-8 text-center text-sm text-cream/50 sm:grid-cols-3 sm:text-left">
+        <div className="mt-14 grid grid-cols-1 items-center gap-4 border-t border-cream/10 py-8 text-center text-sm text-cream/50 sm:grid-cols-3 sm:text-left">
           <p>© {year} FIRESTRAW. All rights reserved.</p>
           <p className="font-display order-first text-xl text-cream/70 sm:order-none sm:text-center">{BRAND.tagline}</p>
           <button

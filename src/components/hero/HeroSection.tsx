@@ -8,7 +8,7 @@ import { ProductViewer } from "./ProductViewer";
 import { HeroBuy, HeroStory, HeroTitle } from "./ProductInformation";
 import { FlavourSelector } from "./FlavourSelector";
 
-const INTERVAL = 6500;
+const INTERVAL = 3500;
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /**

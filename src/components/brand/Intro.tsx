@@ -1,15 +1,32 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
+import { PRODUCTS } from "@/data/products";
+import { sizeOf } from "@/lib/imageSizes";
 import { F_PATH, S_PATH } from "./Logo";
 
 const KEY = "fs-intro-seen";
+const MIN_MS = 2800;
+const MAX_MS = 10000;
+
+/** Every cup and ingredient the hero uses, with the same props the hero renders them with (so the cached files are reused). */
+const CUPS = PRODUCTS.map((p) => p.image);
+const INGREDIENTS = Array.from(new Set(PRODUCTS.flatMap((p) => p.ingredients.map((i) => i.src))));
+const TOTAL = CUPS.length + INGREDIENTS.length;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Minimal cinematic intro: monogram draws in, wordmark reveals, curtain lifts. Plays once per tab: when the site is opened in a new tab, not on refresh. */
 export function Intro() {
   const [show, setShow] = useState(false);
+  const [minDone, setMinDone] = useState(false);
+  const [loaded, setLoaded] = useState(0);
+  const done = () => setLoaded((n) => n + 1);
+
+  useEffect(() => {
+    if (show && minDone && loaded >= TOTAL) setShow(false);
+  }, [show, minDone, loaded]);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -21,9 +38,11 @@ export function Intro() {
     if (reduce || seen) return;
     setShow(true);
     document.documentElement.style.overflow = "hidden";
-    const t = window.setTimeout(() => setShow(false), 2800);
+    const t = window.setTimeout(() => setMinDone(true), MIN_MS);
+    const cap = window.setTimeout(() => setLoaded(TOTAL), MAX_MS);
     return () => {
       window.clearTimeout(t);
+      window.clearTimeout(cap);
       document.documentElement.style.overflow = "";
     };
   }, []);
@@ -37,6 +56,17 @@ export function Intro() {
           className="fixed inset-0 z-[200] grid place-items-center bg-char text-cream"
           exit={{ y: "-100%", transition: { duration: 0.9, ease: EASE } }}
         >
+          <div className="pointer-events-none fixed left-0 top-0 h-0 w-0 overflow-hidden opacity-0">
+            {CUPS.map((src) => (
+              <Image key={src} src={src} alt="" width={560} height={1000} priority sizes="(min-width: 1024px) 34vw, 60vw" onLoad={done} onError={done} />
+            ))}
+            {INGREDIENTS.map((src) => {
+              const { w, h } = sizeOf(src);
+              return (
+                <Image key={src} src={src} alt="" width={w} height={h} loading="eager" sizes="(min-width: 1024px) 14vw, 24vw" onLoad={done} onError={done} />
+              );
+            })}
+          </div>
           <div className="flex flex-col items-center">
             <svg viewBox="0 0 100 100" className="h-20 w-20 sm:h-24 sm:w-24">
               <motion.path

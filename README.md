@@ -15,7 +15,7 @@ Requires Node.js 18.18+ (20 or 22 recommended).
 
 ## Deploy to Vercel
 
-1. Push this folder to a GitHub repository.
+1. Push this project to the GitHub repository (`chamara2002/firestraw`).
 2. In Vercel: **Add New → Project → Import** the repo. Framework is detected as Next.js — no settings needed.
 3. Add your domain under **Settings → Domains**, then update `BRAND.url` in `src/data/products.ts` (used for SEO / Open Graph).
 
@@ -52,7 +52,7 @@ Visitors with "reduce motion" switched on get instant navigation.
 | SEO title, description, Open Graph | `src/app/layout.tsx`, `public/og.jpg` |
 
 ### Components
-`layout/Navbar` (incl. MobileNavigation) · `layout/PageHeader` · `layout/Footer` · `hero/HeroSection` (ProductShowcase) · `hero/ProductViewer` · `hero/ProductInformation` · `hero/FloatingIngredients` · `hero/FlavourSelector` · `collection/HomeDrinks` · `collection/DrinksHeader` · `collection/ProductCollection` (CategoryFilter, ProductCard) · `collection/DrinkTile` · `product/ProductPage` · `sections/*` (FeaturedExperience, BrandStory, About, Contact, Promotion, Newsletter, 404) · `shop/CartDrawer` · `shop/Checkout`
+`layout/Navbar` (incl. MobileNavigation) · `layout/PageHeader` · `layout/Footer` · `layout/ScrollDash` · `hero/HeroSection` (ProductShowcase) · `hero/ProductViewer` · `hero/ProductInformation` · `hero/FloatingIngredients` · `hero/FlavourSelector` · `collection/HomeDrinks` · `collection/DrinksHeader` · `collection/ProductCollection` (CategoryFilter, ProductCard) · `collection/DrinkTile` · `product/ProductPage` · `sections/*` (FeaturedExperience, BrandStory, About, Contact, Promotion, Newsletter, 404) · `shop/CartDrawer` · `shop/Checkout`
 
 ## Images
 
@@ -78,4 +78,5 @@ After adding or replacing an image, update its size in `src/lib/imageSizes.ts`.
 - Respects `prefers-reduced-motion` (no autoplay, floating or parallax).
 - Keyboard: arrow keys switch flavours in the hero; dialogs trap focus and close with Esc.
 - Cart persists in `localStorage`.
-# firestraw
+- The page has no native scroll bar; `layout/ScrollDash` shows a small dash on the right edge only while scrolling.
+- The footer is static (no entrance animations).

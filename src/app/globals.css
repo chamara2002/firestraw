@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   FIRESTRAW design tokens
+   ------------------------------------------------------------------ */
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Primary */
+  --color-ember: #ff4a1c;
+  --color-ember-deep: #d93a10;
+  --color-char: #17100d;
+  --color-cream: #fff5e9;
+  /* Secondary */
+  --color-sand: #f2d9b8;
+  --color-smoke: #6e625b;
+  --color-ash: #e9ddcf;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-3xl: 1920px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-cream text-char font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-cream);
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-ember);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@layer utilities {
+  /* Expressive condensed display face for product names and headings */
+  .font-display {
+    font-family: var(--font-display);
+    font-stretch: 75%;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 0.86;
+  }
+  /* ---- FIRESTRAW type scale (one theme for every page) ---- */
+  .t-page {
+    font-size: clamp(2.9rem, 8vw, 6.75rem);
+  }
+  .t-section {
+    font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+  }
+  .t-block {
+    font-size: clamp(2rem, 3.2vw, 3rem);
+  }
+  .t-card {
+    font-size: 1.7rem;
+  }
+  .t-lead {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  @media (min-width: 1024px) {
+    .t-lead {
+      font-size: 1.125rem;
+    }
+  }
+  .display-wide {
+    font-stretch: 100%;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .outline-text {
+    -webkit-text-stroke: 1.5px currentColor;
+    color: transparent;
+  }
+}
+
+/* Marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Large displays & TVs: scale the whole rem-based system up */
+@media (min-width: 2200px) {
+  html {
+    font-size: 19px;
+  }
+}
+@media (min-width: 3000px) {
+  html {
+    font-size: 24px;
+  }
+}
